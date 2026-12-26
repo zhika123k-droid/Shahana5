@@ -715,6 +715,20 @@ setInterval(function() {
   }
 }, 1000);
 </script>
+<script>
+document.addEventListener('focusin', function(e) {
+  if (e.target.isContentEditable || e.target.classList.contains('editable')) {
+    window.lastSelectedText = e.target;
+  }
+});
+var cp = document.getElementById('textColorPicker');
+if (cp) {
+  cp.addEventListener('input', function() {
+    if (window.lastSelectedText) window.lastSelectedText.style.color = this.value;
+    if (typeof activeEditable !== 'undefined' && activeEditable) activeEditable.style.color = this.value;
+  });
+}
+</script>
 
 </body>
 </html>
