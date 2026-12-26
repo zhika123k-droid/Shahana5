@@ -695,5 +695,26 @@ if (tb) {
 
 
 </script>
+  <script>
+setInterval(function() {
+  var inp = document.getElementById('eventDateInput');
+  var val = (inp && inp.value) ? inp.value : '2027-05-15T16:00:00';
+  var t = new Date(val).getTime();
+  if (isNaN(t) || t <= Date.now()) t = Date.now() + 864000000;
+  var diff = t - Date.now();
+  var d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+  var h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+  var m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+  var s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+  var spans = document.querySelectorAll('.t-box span');
+  if (spans.length >= 4) {
+    spans[0].innerText = d;
+    spans[1].innerText = h;
+    spans[2].innerText = m;
+    spans[3].innerText = s;
+  }
+}, 1000);
+</script>
+
 </body>
 </html>
