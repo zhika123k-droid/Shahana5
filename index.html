@@ -625,6 +625,21 @@ function copyClientCode() {
   if (mu) { cl.querySelector('#bgAudio').src = mu; cl.querySelector('#musicBtn').style.display = 'flex'; }
   navigator.clipboard.writeText('<!DOCTYPE html>\n' + cl.outerHTML).then(() => alert('✅ کۆدی کڕیار کۆپی کرا!'));
 }
+  const doorEl = document.getElementById('door');
+if (doorEl && document.body.classList.contains('client-mode')) {
+  const openDoor = () => {
+    doorEl.classList.add('open');
+    setTimeout(() => { doorEl.classList.add('hidden'); document.body.classList.remove('locked'); }, 1500);
+  };
+  doorEl.onclick = openDoor;
+  setTimeout(openDoor, 2500);
+}
+document.querySelectorAll('.t-box span, .t-box small, .p2-details div, .p2-timer-label').forEach(el => {
+  el.classList.add('editable');
+  el.setAttribute('contenteditable', 'true');
+  bindEditable(el);
+});
+
 </script>
 </body>
 </html>
