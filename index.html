@@ -617,6 +617,8 @@ function copyClientCode() {
   cl.querySelector('#copyBar')?.remove();
   cl.querySelectorAll('.pg-ctrl').forEach(e => e.remove());
   cb.classList.add('client-mode', 'locked');
+  cl.querySelector('#door')?.setAttribute('onclick', "this.classList.add('open');setTimeout(()=>{this.classList.add('hidden');document.body.classList.remove('locked');},1500);");
+
   cb.dataset.wp = document.getElementById('contactInput').value.trim();
   cl.querySelectorAll('.editable').forEach(e => e.removeAttribute('contenteditable'));
   const sc = cl.querySelector('#mainScript');
@@ -640,6 +642,27 @@ document.querySelectorAll('.t-box span, .t-box small, .p2-details div, .p2-timer
   el.setAttribute('contenteditable', 'true');
   bindEditable(el);
 });
+const tb = document.getElementById('fontToolbar');
+if (tb) {
+  let sx = 0, sy = 0, sl = 0, st = 0, drag = false;
+  tb.addEventListener('touchstart', e => {
+    if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+    drag = true;
+    const r = tb.getBoundingClientRect();
+    tb.style.transform = 'none';
+    tb.style.left = r.left + 'px';
+    tb.style.top = r.top + 'px';
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    sl = r.left; st = r.top;
+  }, { passive: true });
+  tb.addEventListener('touchmove', e => {
+    if (!drag) return;
+    e.preventDefault();
+    tb.style.left = (sl + e.touches[0].clientX - sx) + 'px';
+    tb.style.top = (st + e.touches[0].clientY - sy) + 'px';
+  }, { passive: false });
+  tb.addEventListener('touchend', () => drag = false);
+}
 
 </script>
 </body>
