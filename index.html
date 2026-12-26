@@ -727,30 +727,19 @@ setInterval(function() {
     if (el) sel = el;
   });
 
-  var tb = document.getElementById('fontToolbar');
   var cp = document.getElementById('textColorPicker');
-  if (cp) {
-    cp.style.display = 'none';
-    if (cp.previousElementSibling && cp.previousElementSibling.tagName === 'BUTTON') {
-      cp.previousElementSibling.style.display = 'none';
-    }
-  }
-  if (tb) {
-    var colors = ['#1e293b', '#ffffff', '#c5a059', '#991b1b', '#1e3a8a'];
-    colors.forEach(function(c) {
-      var dot = document.createElement('button');
-      dot.type = 'button';
-      dot.style.cssText = 'width:20px;height:20px;min-width:20px;border-radius:50%;background:' + c + ';border:1.5px solid #fff;padding:0;margin:0 1px;';
-      dot.addEventListener('touchstart', function(e) {
-        e.preventDefault();
+  if (cp && cp.previousElementSibling) {
+    var btn = cp.previousElementSibling;
+    btn.style.position = 'relative';
+    btn.style.overflow = 'hidden';
+    btn.onclick = null;
+    cp.style.cssText = 'display:block;position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:5;';
+    btn.appendChild(cp);
+    ['input', 'change'].forEach(function(evt) {
+      cp.addEventListener(evt, function() {
         var target = sel || (typeof activeEditable !== 'undefined' ? activeEditable : null);
-        if (target) target.style.setProperty('color', c, 'important');
-      }, { passive: false });
-      dot.addEventListener('click', function() {
-        var target = sel || (typeof activeEditable !== 'undefined' ? activeEditable : null);
-        if (target) target.style.setProperty('color', c, 'important');
+        if (target) target.style.setProperty('color', this.value, 'important');
       });
-      tb.appendChild(dot);
     });
   }
 })();
