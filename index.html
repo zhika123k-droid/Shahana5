@@ -670,19 +670,28 @@ if (tb) {
   }, { passive: false });
   window.addEventListener('touchend', () => drag = false);
 }
-setInterval(() => {
-  const td = new Date(document.getElementById('eventDateInput')?.value || '2026-12-28T16:00:00').getTime();
-  const diff = td - Date.now();
-  if (diff > 0) {
-    const boxes = document.querySelectorAll('.t-box span');
-    if (boxes.length >= 4) {
-      boxes[0].textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      boxes[1].textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-      boxes[2].textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-      boxes[3].textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+(function startLiveClock() {
+  const inp = document.getElementById('eventDateInput');
+  let targetTime = new Date(inp && inp.value ? inp.value : '2026-12-28T16:00:00').getTime();
+  if (inp) inp.addEventListener('change', () => { targetTime = new Date(inp.value).getTime(); });
+  setInterval(() => {
+    const now = Date.now();
+    const diff = targetTime - now;
+    if (diff <= 0) return;
+    const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+    const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    const spans = document.querySelectorAll('.timer-overlay span, .t-box span');
+    if (spans.length >= 4) {
+      spans[0].innerText = d;
+      spans[1].innerText = h;
+      spans[2].innerText = m;
+      spans[3].innerText = s;
     }
-  }
-}, 1000);
+  }, 1000);
+})();
+
 
 
 </script>
