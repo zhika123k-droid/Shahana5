@@ -716,30 +716,47 @@ setInterval(function() {
 }, 1000);
 </script>
 <script>
-document.addEventListener('touchstart', function(e) {
-  var el = e.target.closest('.editable, [contenteditable="true"]');
-  if (el) window.lastSelectedText = el;
-}, { passive: true });
-var cp = document.getElementById('textColorPicker');
-if (cp) {
-  cp.style.display = 'inline-block';
-  cp.style.width = '28px';
-  cp.style.height = '26px';
-  cp.style.padding = '0';
-  cp.style.border = 'none';
-  cp.style.background = 'transparent';
-  cp.style.cursor = 'pointer';
-  var btn = cp.previousElementSibling;
-  if (btn && btn.tagName === 'BUTTON') btn.style.display = 'none';
-  ['input', 'change'].forEach(function(evt) {
-    cp.addEventListener(evt, function() {
-      if (window.lastSelectedText) {
-        window.lastSelectedText.style.setProperty('color', this.value, 'important');
-      }
-    });
+(function() {
+  var sel = null;
+  document.addEventListener('touchstart', function(e) {
+    var el = e.target.closest('.editable, [contenteditable="true"]');
+    if (el) sel = el;
+  }, { passive: true });
+  document.addEventListener('click', function(e) {
+    var el = e.target.closest('.editable, [contenteditable="true"]');
+    if (el) sel = el;
   });
-}
+
+  var tb = document.getElementById('fontToolbar');
+  var cp = document.getElementById('textColorPicker');
+  if (cp) {
+    cp.style.display = 'none';
+    if (cp.previousElementSibling && cp.previousElementSibling.tagName === 'BUTTON') {
+      cp.previousElementSibling.style.display = 'none';
+    }
+  }
+  if (tb) {
+    var colors = ['#1e293b', '#ffffff', '#c5a059', '#991b1b', '#1e3a8a'];
+    colors.forEach(function(c) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.style.cssText = 'width:20px;height:20px;min-width:20px;border-radius:50%;background:' + c + ';border:1.5px solid #fff;padding:0;margin:0 1px;';
+      dot.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        var target = sel || (typeof activeEditable !== 'undefined' ? activeEditable : null);
+        if (target) target.style.setProperty('color', c, 'important');
+      }, { passive: false });
+      dot.addEventListener('click', function() {
+        var target = sel || (typeof activeEditable !== 'undefined' ? activeEditable : null);
+        if (target) target.style.setProperty('color', c, 'important');
+      });
+      tb.appendChild(dot);
+    });
+  }
+})();
 </script>
+
+
 
 
 </body>
