@@ -626,7 +626,8 @@ function copyClientCode() {
   navigator.clipboard.writeText('<!DOCTYPE html>\n' + cl.outerHTML).then(() => alert('✅ کۆدی کڕیار کۆپی کرا!'));
 }
   const doorEl = document.getElementById('door');
-if (doorEl && document.body.classList.contains('client-mode')) {
+if (doorEl && !document.getElementById('editorPanel')) {
+
   const openDoor = () => {
     doorEl.classList.add('open');
     setTimeout(() => { doorEl.classList.add('hidden'); document.body.classList.remove('locked'); }, 1500);
